@@ -21,7 +21,7 @@ An Android app in which an AI places and answers real phone calls over the phone
 | `core/` | Rust: connection to the AI service, course of a conversation, which call may be ended, sound |
 | `android/` | The app in Java: screens, foreground service, key storage, and the helper that runs through [Shizuku](https://shizuku.rikka.app/) |
 | `tunnel/` | Go: makes the phone reachable for assistants through Tailscale Funnel |
-| `probe/`, `phone-probe/`, `prompts/` | Earlier experiments, kept for reference |
+| `phone-probe/`, `prompts/` | An earlier experiment and a prompt for trying things out, kept for reference |
 
 The sound of a cellular call can only be reached with the identity of the adb shell. A small helper process gets it through Shizuku, which needs USB or wireless debugging.
 
