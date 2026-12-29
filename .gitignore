@@ -1,0 +1,20 @@
+# Build output
+target/
+build/
+.gradle/
+
+# Belongs to this PC only
+local.properties
+.idea/
+
+# Must never be versioned
+.env*
+*.jks
+*.keystore
+*.wav
+
+# Output of tunnel/build.sh
+tunnel/build.log
+
+# Which phone the scripts talk to
+android/.phone

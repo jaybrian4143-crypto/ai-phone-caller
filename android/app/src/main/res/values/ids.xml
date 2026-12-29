@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fields that are made in code. With names of their own, their content survives a rotation. -->
+<resources>
+    <item name="person_name" type="id" />
+    <item name="person_numbers" type="id" />
+    <item name="on_demand" type="id" />
+    <item name="person_line" type="id" />
+    <item name="person_messenger" type="id" />
+    <item name="person_whatsapp" type="id" />
+    <item name="person_when_calling" type="id" />
+    <item name="person_may_know" type="id" />
+    <item name="person_wishes" type="id" />
+    <item name="answering_all" type="id" />
+    <item name="answering_rings" type="id" />
+    <item name="answering_records" type="id" />
+    <item name="answering_holder" type="id" />
+    <item name="requests_number" type="id" />
+    <item name="answering_reason" type="id" />
+    <item name="answering_hours" type="id" />
+    <item name="answering_line" type="id" />
+    <item name="answering_messenger" type="id" />
+    <item name="answering_whatsapp" type="id" />
+    <item name="answering_greeting" type="id" />
+    <item name="answering_call_greeting" type="id" />
+    <item name="mode_off" type="id" />
+    <item name="mode_trial" type="id" />
+    <item name="mode_unanswered" type="id" />
+    <item name="answering_wait" type="id" />
+    <item name="answering_never" type="id" />
+    <item name="assistants_on" type="id" />
+    <item name="assistants_ask" type="id" />
+    <item name="assistants_read" type="id" />
+    <item name="assistants_guide" type="id" />
+    <item name="claude_address" type="id" />
+    <item name="claude_token" type="id" />
+    <item name="claude_afterwards" type="id" />
+    <item name="connect_code" type="id" />
+</resources>

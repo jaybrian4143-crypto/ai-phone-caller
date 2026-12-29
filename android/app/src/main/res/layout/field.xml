@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A card to write in. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Card"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/label"
+        style="@style/Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@+id/input"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/explanation"
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" />
+
+    <EditText
+        android:id="@id/input"
+        style="@style/Field"
+        android:layout_marginTop="10dp"
+        android:gravity="top"
+        android:importantForAutofill="no"
+        android:lineSpacingMultiplier="1.15"
+        android:minHeight="32dp"
+        android:textSize="17sp" />
+</LinearLayout>

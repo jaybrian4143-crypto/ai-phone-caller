@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The preview draws pictures and tries things out. Everything that could take a key or place a real call is left out. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <application>
+        <activity android:name=".MainActivity" tools:node="remove" />
+        <activity android:name=".SettingsActivity" tools:node="remove" />
+        <activity android:name=".PeopleActivity" tools:node="remove" />
+        <activity android:name=".PersonActivity" tools:node="remove" />
+        <activity android:name=".PastCallsActivity" tools:node="remove" />
+        <activity android:name=".PastCallActivity" tools:node="remove" />
+        <activity android:name=".SetupActivity" tools:node="remove" />
+        <activity android:name=".AnsweringActivity" tools:node="remove" />
+        <activity android:name=".DebuggingActivity" tools:node="remove" />
+        <activity android:name=".RequestsActivity" tools:node="remove" />
+        <activity android:name=".ApproveActivity" tools:node="remove" />
+        <activity android:name=".ClaudeTaskActivity" tools:node="remove" />
+        <receiver android:name=".BootReceiver" tools:node="remove" />
+        <service android:name=".CallService" tools:node="remove" />
+        <service android:name=".PurgeJob" tools:node="remove" />
+        <service android:name=".PortJob" tools:node="remove" />
+        <receiver android:name=".Debugging$Watch" tools:node="remove" />
+        <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="${applicationId}.shizuku" tools:node="remove" />
+
+        <receiver
+            android:name=".PreviewReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            tools:ignore="ExportedReceiver" />
+
+        <!-- Plays and records like the call of a messenger, see sound-test.sh. -->
+        <activity
+            android:name=".SoundTest"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            tools:ignore="ExportedActivity" />
+
+        <!-- A line inside the phone, to try out what happens when a call comes in. -->
+        <receiver
+            android:name=".RingTest"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            tools:ignore="ExportedReceiver" />
+        <service
+            android:name=".TestLine"
+            android:exported="true"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.ConnectionService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

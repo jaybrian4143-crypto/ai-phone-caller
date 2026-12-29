@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="26dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/who"
+                style="@style/Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:autoSizeMaxTextSize="26sp"
+                android:autoSizeMinTextSize="18sp"
+                android:autoSizeTextType="uniform"
+                android:maxLines="1"
+                android:minHeight="40dp"
+                android:textSize="26sp" />
+
+            <TextView
+                android:id="@+id/stage"
+                style="@style/Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/accent"
+                android:textFontWeight="600"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <dev.aiphonecaller.WaveView
+            android:id="@+id/wave"
+            android:layout_width="56dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="12dp"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fadeScrollbars="true"
+        android:fadingEdgeLength="20dp"
+        android:requiresFadingEdge="vertical">
+
+        <LinearLayout
+            android:id="@+id/entries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="8dp" />
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/cost"
+            style="@style/Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center" />
+
+        <LinearLayout
+            android:id="@+id/urgent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:accessibilityLiveRegion="assertive"
+            android:background="@drawable/notice"
+            android:orientation="vertical"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="14dp"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Heading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/urgent_title"
+                android:textColor="@color/on_attention_soft" />
+
+            <TextView
+                android:id="@+id/urgent_reason"
+                style="@style/Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="5"
+                android:ellipsize="end"
+                android:textColor="@color/on_attention_soft" />
+
+            <Button
+                android:id="@+id/refuse"
+                style="@style/Pill.Small"
+                android:layout_marginTop="10dp"
+                android:text="@string/refuse" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/take_over"
+            style="@style/Pill.Main"
+            android:layout_marginBottom="10dp"
+            android:text="@string/take_over"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/hang_up"
+            style="@style/Pill.End"
+            android:text="@string/hang_up" />
+
+        <Button
+            android:id="@+id/done"
+            style="@style/Pill.Main"
+            android:text="@string/done"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

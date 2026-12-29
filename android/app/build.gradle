@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.aiphonecaller'
+    compileSdk 36
+    ndkVersion '30.0.16248370'
+
+    defaultConfig {
+        applicationId 'dev.aiphonecaller'
+        minSdk 35 // the ids of single calls; the one phone it is made for has 36
+        targetSdk 36
+        versionCode 51
+        versionName '0.51'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildTypes {
+        debug {
+            // Only draws pictures of the screens, next to the real app. See PreviewReceiver.
+            applicationIdSuffix '.preview'
+        }
+        release {
+            // Not debuggable, so that nobody can read the app's files over adb. Signed with the key that
+            // the installed app already has; another one would delete the stored OpenAI key.
+            signingConfig signingConfigs.debug
+        }
+    }
+    buildFeatures {
+        aidl true
+        buildConfig true
+    }
+    sourceSets.main.jniLibs.srcDirs layout.buildDirectory.dir('core').get().asFile, rootProject.file('../tunnel/build/jniLibs')
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// The Rust core. Cargo itself decides whether anything has to be compiled again.
+def buildCore = tasks.register('buildCore', Exec) {
+    workingDir rootProject.file('../core')
+    commandLine 'cmd', '/c', rootProject.file('../core/build.cmd').path, 'android'
+}
+def packCore = tasks.register('packCore', Copy) {
+    dependsOn buildCore
+    from rootProject.file('../core/target/aarch64-linux-android/release/libai_call_core.so')
+    into layout.buildDirectory.dir('core/arm64-v8a')
+}
+// The tunnel for the assistants, in Go. Only built again when something in it has changed.
+def buildTunnel = tasks.register('buildTunnel', Exec) {
+    inputs.files(fileTree(rootProject.file('../tunnel/go')), rootProject.file('../tunnel/build.sh'), rootProject.file('../tunnel/env.sh'))
+    outputs.dir rootProject.file('../tunnel/build/jniLibs')
+    commandLine 'C:/Program Files/Git/bin/bash.exe', rootProject.file('../tunnel/build.sh').path, 'lib'
+}
+tasks.named('preBuild') { dependsOn packCore, buildTunnel }
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

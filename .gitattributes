@@ -1,0 +1,4 @@
+# guard.sh runs on the phone and breaks with Windows line ends.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary

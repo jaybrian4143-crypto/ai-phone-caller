@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0B0D0E</color>
+    <color name="card">#1B1F21</color>
+    <color name="text">#EDF0F2</color>
+    <color name="text_secondary">#A6AFB6</color>
+    <color name="hint">#8A939A</color>
+    <color name="accent">#5CCDBE</color>
+    <color name="accent_fill">#0F7F75</color>
+    <color name="accent_soft">#143732</color>
+    <color name="on_accent_soft">#A5E6DC</color>
+    <color name="danger">#FF9E96</color>
+    <color name="danger_fill">#C53A34</color>
+    <color name="attention">#FFC262</color>
+    <color name="attention_soft">#3A2B10</color>
+    <color name="on_attention_soft">#FFDFA8</color>
+    <color name="quiet_fill">#2B3033</color>
+    <color name="press">#29FFFFFF</color>
+    <bool name="light">false</bool>
+</resources>
